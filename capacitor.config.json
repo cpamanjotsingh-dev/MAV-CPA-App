@@ -1,0 +1,7 @@
+{
+  "appId": "com.mavcpas.app",
+  "appName": "MAV CPA",
+  "webDir": "www",
+  "ios": { "contentInset": "never" },
+  "plugins": { "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#123b6b" } }
+}

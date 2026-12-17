@@ -1,0 +1,30 @@
+workflows:
+  ios-app-store:
+    name: MAV CPA iOS (App Store)
+    max_build_duration: 40
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: MAV App Store Connect   # must match the API key name you add in Codemagic
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.mavcpas.app
+      node: 24
+      xcode: latest
+    scripts:
+      - name: Install packages
+        script: npm ci
+      - name: Copy web app into iOS project
+        script: npx cap sync ios
+      - name: Set up code signing
+        script: xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Set build number
+        script: cd ios/App && agvtool new-version -all $BUILD_NUMBER
+      - name: Build .ipa
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

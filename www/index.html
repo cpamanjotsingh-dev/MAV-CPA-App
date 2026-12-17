@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAV &amp; AMS CPA</title>
+<meta name="claude:search" content="A phone app for a US and Canadian CPA firm. Clients book meetings, open the secure client portal, call or email the office, and jump to the firm's three websites. Navy and white with a bottom tab bar.">
+<meta name="theme-color" content="#123b6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MAV CPA">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--navy:#123b6b;--light:#dcebfa;--accent:#1f74d1;--ink:#14202e;--muted:#5b6b7d;--bg:#f5f8fc}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e3eaf3;position:sticky;top:0;z-index:5}
+header img{height:34px}
+header a{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+main{max-width:560px;margin:0 auto;padding:20px}
+.view{display:none}.view.on{display:block}
+h1{font-size:24px;line-height:1.25;color:var(--navy);margin-bottom:6px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:26px 0 10px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:#fff;border:1px solid #e3eaf3;border-radius:16px;padding:18px;margin-bottom:12px;display:block;color:inherit;text-decoration:none}
+.card b{display:block;font-size:17px;color:var(--navy);margin-bottom:4px}
+.card span{color:var(--muted);font-size:14px;line-height:1.45}
+.card .tag{display:inline-block;font-size:12px;font-weight:600;background:var(--light);color:var(--navy);border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.act{background:var(--navy);color:#fff;border-radius:16px;padding:18px 14px;text-decoration:none;font-weight:600;font-size:15px;display:flex;flex-direction:column;gap:8px;min-height:96px}
+.act.alt{background:#fff;color:var(--navy);border:1px solid #e3eaf3}
+.act svg{width:24px;height:24px}
+.seg{display:flex;background:#e6edf6;border-radius:12px;padding:4px;margin:14px 0}
+.seg button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font:inherit;font-weight:600;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#dlist .card{display:flex;gap:14px;align-items:center;padding:14px 16px}#dlist .d{min-width:58px;text-align:center;background:var(--light);border-radius:10px;padding:6px 0;font-weight:700;color:var(--navy);font-size:13px;line-height:1.2}#dlist .d big{display:block;font-size:20px}
+dl div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eef2f7;font-size:15px}
+dt{color:var(--muted)}dd a{color:var(--accent);text-decoration:none}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3eaf3;display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;border:0;background:none;font:inherit;font-size:11px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0}
+nav button.on{color:var(--navy)}
+nav svg{width:24px;height:24px}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="MAV CPA"><a href="https://ams-mavcpa.taxdome.com" target="_blank" rel="noopener">Client login</a></header>
+
+<main>
+<!-- HOME -->
+<section class="view on" id="home">
+  <h1>Tax, audit and cross-border help in the US and Canada</h1>
+  <p class="sub">Book a meeting, upload documents to your secure portal, or reach our team in one tap.</p>
+  <h2>Quick actions</h2>
+  <div class="grid">
+    <a class="act" href="#" data-go="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Book a meeting</a>
+    <a class="act" href="https://ams-mavcpa.taxdome.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Client portal</a>
+    <a class="act alt" href="tel:+15162617130"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call US office</a>
+    <a class="act alt" href="tel:+16042294424"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call Canada office</a>
+    <a class="act alt" href="#" data-go="contact" style="grid-column:1/-1;min-height:0;flex-direction:row;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Email or visit us</a>
+  </div>
+  <h2>Our websites</h2>
+  <a class="card" href="https://mavcpas.com" target="_blank" rel="noopener"><i class="tag">United States</i><b>MAV CPA</b><span>Licensed CPA firm for tax, audit and attest, serving clients in all 50 states.</span></a>
+  <a class="card" href="https://amsconsultant.ca" target="_blank" rel="noopener"><i class="tag">Canada</i><b>AMS CPA</b><span>Canadian tax, accounting and bookkeeping from Kelowna and Vernon, BC.</span></a>
+  <a class="card" href="https://expattaxesusa.com" target="_blank" rel="noopener"><i class="tag">Cross-border</i><b>Expat Taxes USA</b><span>US tax filing for Americans and dual citizens living abroad.</span></a>
+</section>
+
+<!-- BOOK -->
+<section class="view" id="book">
+  <h1>Book a meeting</h1>
+  <p class="sub">Choose where you file taxes, then pick a time that suits you.</p>
+  <div class="seg"><button class="on" data-seg="us">United States</button><button data-seg="ca">Canada</button></div>
+  <div id="seg-us">
+    <a class="card" target="_blank" rel="noopener" href="https://calendly.com/cpamanjotsingh/free-15-min-consultation-mav-cpa-us"><b>Free 15-minute consultation</b><span>A quick intro call to see how we can help.</span></a>
+    <a class="card" target="_blank" rel="noopener" href="https://calendly.com/cpamanjotsingh/30-min-consultation-mav-cpa-us"><b>30-minute consultation</b><span>Go through your situation in more detail.</span></a>
+    <a class="card" target="_blank" rel="noopener" href="https://calendly.com/cpamanjotsingh/60-min-consultation-mav-cpa-us"><b>60-minute consultation</b><span>In-depth planning, audits or complex returns.</span></a>
+    <a class="card" target="_blank" rel="noopener" href="https://calendly.com/cpamanjotsingh/personal-tax-filing-appointment-mav-cpa-us"><b>Personal tax filing appointment</b><span>Bring your SSN/SIN and W-2, 1099, T4 or T4A slips.</span></a>
+  </div>
+  <div id="seg-ca" hidden>
+    <a class="card" target="_blank" rel="noopener" href="https://calendly.com/cpamanjotsingh/free-15-min-consultation"><b>Free 15-minute call</b><span>A quick intro call with AMS CPA.</span></a>
+    <a class="card" target="_blank" rel="noopener" href="https://calendly.com/cpamanjotsingh"><b>All AMS CPA meetings</b><span>See every Canadian appointment type.</span></a>
+  </div>
+</section>
+
+<!-- DATES -->
+<section class="view" id="dates">
+  <h1>Tax deadlines</h1>
+  <p class="sub">Key 2027 filing dates for the 2026 tax year. Turn on reminders and we'll notify you a week before each one.</p>
+  <div class="seg"><button class="on" data-dseg="us">United States</button><button data-dseg="ca">Canada</button></div>
+  <div id="dlist"></div>
+  <button id="remind" class="act" style="width:100%;border:0;font:inherit;font-weight:600;min-height:0;align-items:center;margin-top:8px">Remind me about these dates</button>
+  <p class="foot" id="rmsg"></p>
+  <p class="foot">Dates can change. Confirm with your MAV or AMS accountant.</p>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="contact">
+  <h1>Contact us</h1>
+  <h2>MAV CPA, United States</h2>
+  <dl>
+    <div><dt>Phone</dt><dd><a href="tel:+15162617130">(516) 261-7130</a></dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:info@mavcpas.com">info@mavcpas.com</a></dd></div>
+    <div><dt>Office</dt><dd><a href="https://maps.google.com/?q=1201+3rd+Avenue+Suite+2200+Seattle+WA+98101" target="_blank" rel="noopener">1201 3rd Ave, Ste 2200, Seattle</a></dd></div>
+    <div><dt>Hours</dt><dd>Mon to Fri, 10 am to 7 pm</dd></div>
+  </dl>
+  <h2>AMS CPA, Canada</h2>
+  <dl>
+    <div><dt>Phone</dt><dd><a href="tel:+16042294424">604-229-4424</a></dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:info@amsconsultant.ca">info@amsconsultant.ca</a></dd></div>
+    <div><dt>Kelowna</dt><dd><a href="https://maps.google.com/?q=107-1925+Enterprise+Way+Kelowna+BC+V1Y+0J9" target="_blank" rel="noopener">107-1925 Enterprise Way</a></dd></div>
+    <div><dt>Vernon</dt><dd><a href="https://maps.google.com/?q=3704+32+St+Vernon+BC+V1T+5N6" target="_blank" rel="noopener">3704 32 St</a></dd></div>
+    <div><dt>Hours</dt><dd>Mon to Fri, 10 am to 7 pm</dd></div>
+  </dl>
+  <p class="foot">Established 2016. Licensed CPA.</p>
+</section>
+</main>
+
+<nav>
+  <button class="on" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
+  <button data-go="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Book</button>
+  <button data-go="dates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Dates</button>
+  <button data-ext="https://ams-mavcpa.taxdome.com" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Portal</button>
+  <button data-go="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</button>
+</nav>
+
+<script>
+{
+const D={us:[
+ ['2027-01-15','Q4 2026 estimated tax payment'],
+ ['2027-03-15','S corp and partnership returns'],
+ ['2027-04-15','Individual and C corp returns, FBAR, Q1 estimate'],
+ ['2027-06-15','Expat returns (automatic extension), Q2 estimate'],
+ ['2027-09-15','Extended S corp and partnership returns, Q3 estimate'],
+ ['2027-10-15','Extended individual returns and FBAR']],
+ca:[
+ ['2027-03-01','RRSP contribution deadline, T4 and T4A slips'],
+ ['2027-03-15','Quarterly instalment'],
+ ['2027-04-30','Personal (T1) returns and balance owing'],
+ ['2027-06-15','Self-employed T1 returns, quarterly instalment'],
+ ['2027-09-15','Quarterly instalment'],
+ ['2027-12-15','Quarterly instalment']]};
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const cap=window.Capacitor, native=!!(cap&&cap.isNativePlatform&&cap.isNativePlatform()), P=native?cap.Plugins:{};
+let seg='us';
+function draw(){document.getElementById('dlist').innerHTML=D[seg].map(([d,t])=>{const[y,m,dd]=d.split('-');return '<div class="card"><div class="d">'+M[m-1]+'<big>'+(+dd)+'</big></div><span>'+t+'</span></div>'}).join('')}
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+ document.querySelectorAll('nav button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===id));scrollTo(0,0);tap()}
+function tap(){try{native&&P.Haptics&&P.Haptics.impact({style:'LIGHT'})}catch(e){}}
+function open(url){if(native&&P.Browser){P.Browser.open({url,presentationStyle:'popover',toolbarColor:'#123b6b'});return true}return false}
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();go(el.dataset.go)}));
+document.querySelectorAll('[data-ext]').forEach(el=>el.addEventListener('click',()=>{if(!open(el.dataset.ext))window.open(el.dataset.ext,'_blank')}));
+document.addEventListener('click',e=>{const a=e.target.closest('a[target=_blank]');if(a&&open(a.href)){e.preventDefault();tap()}});
+document.querySelectorAll('[data-seg]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-seg]').forEach(x=>x.classList.toggle('on',x===b));
+ document.getElementById('seg-us').hidden=b.dataset.seg!=='us';document.getElementById('seg-ca').hidden=b.dataset.seg!=='ca'}));
+document.querySelectorAll('[data-dseg]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-dseg]').forEach(x=>x.classList.toggle('on',x===b));seg=b.dataset.dseg;draw()}));
+draw();
+document.getElementById('remind').addEventListener('click',async()=>{
+ const msg=document.getElementById('rmsg');
+ if(!native||!P.LocalNotifications){msg.textContent='Reminders work in the installed app from the App Store.';return}
+ try{
+  const p=await P.LocalNotifications.requestPermissions();
+  if(p.display!=='granted'){msg.textContent='Turn on notifications for MAV CPA in Settings to get reminders.';return}
+  const now=Date.now(),list=[];let id=1;
+  D[seg].forEach(([d,t])=>{const at=new Date(d+'T10:00:00');at.setDate(at.getDate()-7);
+   if(at.getTime()>now)list.push({id:id++ + (seg==='ca'?100:0),title:'Tax deadline in one week',body:t+' ('+M[+d.slice(5,7)-1]+' '+(+d.slice(8))+')',schedule:{at}})});
+  await P.LocalNotifications.schedule({notifications:list});
+  msg.textContent='Done. You will get '+list.length+' reminders, one week before each date.';tap();
+ }catch(e){msg.textContent='Could not set reminders. Please try again.'}
+});
+if(!native&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
